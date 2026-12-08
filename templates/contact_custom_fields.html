@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Custom Fields</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Contact Custom Fields</h1>
+
+<form method="POST">
+
+    {% for field in fields %}
+        <label>{{ field.field_name }}</label>
+
+        {% if field.field_type == 'Date' %}
+            <input type="date"
+                   name="{{ field.field_id }}"
+                   value="{{ field.field_value or '' }}">
+
+        {% elif field.field_type == 'Number' %}
+            <input type="number"
+                   name="{{ field.field_id }}"
+                   value="{{ field.field_value or '' }}">
+
+        {% else %}
+            <input type="text"
+                   name="{{ field.field_id }}"
+                   value="{{ field.field_value or '' }}">
+        {% endif %}
+
+        <br><br>
+    {% endfor %}
+
+    <button type="submit">Save Custom Field Values</button>
+
+</form>
+
+<a href="{{ url_for('contacts') }}">Back to Contacts</a>
+
+</body>
+</html>

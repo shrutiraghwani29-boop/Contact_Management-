@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit User</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <h1>Edit User</h1>
+
+        <form method="POST">
+
+            <label>Username:</label>
+            <input type="text" name="username" value="{{ user.user_name }}" required>
+
+            <label>Email:</label>
+            <input type="email" name="email" value="{{ user.email }}" required>
+
+            <label>Role:</label>
+            <select name="role" required>
+                <option value="Admin" {% if user.role == 'Admin' %}selected{% endif %}>Admin</option>
+                <option value="Member" {% if user.role == 'Member' %}selected{% endif %}>Member</option>
+                <option value="Viewer" {% if user.role == 'Viewer' %}selected{% endif %}>Viewer</option>
+            </select>
+
+            <br><br>
+            <button type="submit">Update User</button>
+
+        </form>
+
+        <a href="{{ url_for('users') }}">Back to Users</a>
+
+    </div>
+
+</body>
+</html>

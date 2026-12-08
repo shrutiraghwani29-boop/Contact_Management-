@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Contact Tags</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <h1>Assigned Tags</h1>
+
+        <h3>Contact ID: {{ contact_id }}</h3>
+
+        <table border="1" cellpadding="10">
+
+            <tr>
+                <th>Tag Name</th>
+            </tr>
+
+            {% for tag in tags %}
+            <tr>
+                <td>{{ tag.tag_name }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        <br>
+
+        <a href="{{ url_for('tags') }}">Back to Tags</a>
+
+    </div>
+
+</body>
+</html>

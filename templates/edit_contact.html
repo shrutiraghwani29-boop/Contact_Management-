@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Contact</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <h1>Edit Contact</h1>
+
+        <form method="POST">
+
+            <label>First Name:</label><br>
+            <input type="text" name="first_name"
+                   value="{{ contact.first_name }}" required>
+            <br>
+
+            <label>Last Name:</label><br>
+            <input type="text" name="last_name"
+                   value="{{ contact.last_name }}">
+            <br>
+
+            <label>Email:</label><br>
+            <input type="email" name="email"
+                   value="{{ contact.email }}">
+            <br>
+
+            <label>Phone:</label><br>
+            <input type="text" name="phone"
+                   value="{{ contact.phone }}">
+            <br>
+
+            <label>Company:</label><br>
+            <input type="text" name="company"
+                   value="{{ contact.company }}">
+            <br><br>
+
+            <button type="submit">Update Contact</button>
+
+        </form>
+
+        <br>
+
+        <a href="{{ url_for('contacts') }}">Back to Contacts</a>
+
+    </div>
+
+</body>
+</html>

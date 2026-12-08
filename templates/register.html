@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Company Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <h1>Register Your Company</h1>
+
+    <form method="POST" action="{{ url_for('register') }}">
+
+        <h2>Company Details</h2>
+
+        <label>Company Name:</label>
+        <input type="text" name="company_name" required>
+
+        <label>Company Email:</label>
+        <input type="email" name="company_email" required>
+        <br><br>
+
+        <label>Phone:</label>
+        <input type="text" name="phone">
+        <br><br>
+
+        <label>Address:</label>
+        <textarea name="address"></textarea>
+
+        <h2>Admin Account</h2>
+
+        <label>Username:</label>
+        <input type="text" name="username" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" name="password" required>
+
+        <label>Confirm Password:</label>
+        <input type="password" name="confirm_password" required>
+        <br><br>
+
+        <button type="submit">Register Company</button>
+
+    </form>
+
+    <p>Already registered?
+        <a href="{{ url_for('login') }}">Login</a>
+    </p>
+
+</div>
+
+</body>
+</html>

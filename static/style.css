@@ -1,0 +1,156 @@
+
+
+/* Login Page */
+
+.login-container {
+    width: 350px;
+    margin: 80px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 10px #ccc;
+}
+
+.login-container form {
+    text-align: left;
+}
+
+.login-container input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.login-container button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* Dashboard */
+
+.dashboard-container {
+    background-color: white;
+    padding: 25px;
+    margin: 30px auto;
+    border-radius: 10px;
+    max-width: 900px;
+    box-shadow: 0 0 10px #ccc;
+}
+
+.dashboard-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.dashboard-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.dashboard-box p {
+    background-color: #eaf1ff;
+    padding: 20px;
+    border-radius: 8px;
+    flex: 1;
+    min-width: 130px;
+}
+
+/* General Styling */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #181a1d;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+/* Main Heading */
+
+h1 {
+    color: #5694f1;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #61a0ed98;
+    margin-top: 20px;
+}
+
+/* Links */
+
+a {
+    color: #57a0f3;
+    text-decoration: none;
+    margin-right: 10px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Buttons */
+
+button {
+    background-color: #17191800;
+    color: rgb(20, 3, 3);
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Input Fields */
+
+input, textarea, select {
+    width: 250px;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/* Forms */
+
+form {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Tables */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: rgb(240, 234, 234);
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #f2efef;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #2563eb;
+    color: rgb(22, 20, 20);
+}
+
+/* Horizontal Line */
+
+hr {
+    border: 1px solid #100f0f;
+    margin: 20px 0;
+}

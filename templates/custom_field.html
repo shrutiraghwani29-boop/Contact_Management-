@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Custom Fields Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <h1>Custom Fields Management</h1>
+
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+        <hr>
+
+        <h2>Add Custom Field</h2>
+
+        {% if message %}
+            <p>{{ message }}</p>
+        {% endif %}
+
+        <form action="{{ url_for('custom_fields') }}" method="POST">
+
+            <label>Field Name:</label><br>
+            <input type="text" name="field_name"
+                   placeholder="Enter field name" required>
+            <br>
+
+            <label>Field Type:</label><br>
+
+            <select name="field_type" required>
+                <option value="">Select Field Type</option>
+                <option value="Text">Text</option>
+                <option value="Number">Number</option>
+                <option value="Date">Date</option>
+                <option value="Email">Email</option>
+            </select>
+
+            <br><br>
+
+            <button type="submit">Add Field</button>
+
+        </form>
+
+        <hr>
+
+        <h2>Custom Fields List</h2>
+
+        <table border="1" cellpadding="10">
+
+            <tr>
+                <th>Field ID</th>
+                <th>Tenant ID</th>
+                <th>Field Name</th>
+                <th>Field Type</th>
+            </tr>
+
+            {% for field in fields %}
+
+            <tr>
+                <td>{{ field.field_id }}</td>
+                <td>{{ field.tenant_id }}</td>
+                <td>{{ field.field_name }}</td>
+                <td>{{ field.field_type }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+</html>

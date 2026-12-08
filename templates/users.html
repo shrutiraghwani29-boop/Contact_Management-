@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h2>User Management</h2>
+
+    <p>{{ message }}</p>
+
+    <h3>Add New User</h3>
+
+    <form method="POST" action="/users">
+
+        <label>Username:</label>
+        <input type="text" name="username" required>
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" name="password" required>
+        <br><br>
+
+        <label>Role:</label>
+        <select name="role" required>
+            <option value="Admin">Admin</option>
+            <option value="Member">Member</option>
+            <option value="Viewer">Viewer</option>
+        </select>
+        <br><br>
+
+        <button type="submit">Add User</button>
+
+    </form>
+
+    <hr>
+
+    <h3>Registered Users</h3>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>User ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+        </tr>
+
+        {% for user in users %}
+        <tr>
+            <td>{{ user.user_id }}</td>
+            <td>{{ user.user_name }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.role }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

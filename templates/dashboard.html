@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Contact Management System</h1>
+
+    <div class="dashboard-container">
+
+        <h2>Welcome to Dashboard!</h2>
+
+        <p>Manage your companies, users and contacts easily.</p>
+
+        <div class="dashboard-menu">
+
+            <a href="{{ url_for('companies') }}">
+                <button type="button">Companies</button>
+            </a>
+
+            <a href="{{ url_for('users') }}">
+                <button type="button">Users</button>
+            </a>
+
+            <a href="{{ url_for('contacts') }}">
+                <button type="button">Contacts</button>
+            </a>
+
+            <a href="{{ url_for('search_contacts_route') }}">
+                <button type="button">Search Contacts</button>
+            </a>
+
+            <a href="{{ url_for('filter_contacts_route') }}">
+                <button type="button">Filter Contacts</button>
+            </a>
+
+            <a href="{{ url_for('import_contacts_route') }}">
+                <button type="button">Import Contacts</button>
+            </a>
+
+            <a href="{{ url_for('tags') }}">
+                <button type="button">Tags</button>
+            </a>
+
+            <a href="{{ url_for('custom_fields') }}">
+                <button type="button">Custom Fields</button>
+            </a>
+
+            <a href="{{ url_for('audit_logs') }}">
+                <button type="button">Audit Logs</button>
+            </a>
+
+        </div>
+
+        <hr>
+
+        <h2>Dashboard Overview</h2>
+
+        <div class="dashboard-box">
+
+            <p>Total Companies: 0</p>
+
+            <p>Total Users: 0</p>
+
+            <p>Total Contacts: 0</p>
+
+            <p>Total Tags: 0</p>
+
+        </div>
+
+        <br>
+
+        <a href="{{ url_for('logout') }}">Logout</a>
+
+    </div>
+
+</body>
+</html>

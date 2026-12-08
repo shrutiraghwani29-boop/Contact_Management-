@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Import Contacts</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <h1>Import Contacts</h1>
+
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+        <hr>
+
+        <h2>Upload CSV File</h2>
+
+        <form action="{{ url_for('import_contacts_route') }}"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <label>Select CSV File:</label>
+
+            <input type="file" name="file" accept=".csv" required>
+
+            <br><br>
+
+            <button type="submit">Upload Contacts</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

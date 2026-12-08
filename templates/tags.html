@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tag Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <h1>Tag Management</h1>
+
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+        <hr>
+
+        <h2>Create New Tag</h2>
+
+        {% if message %}
+            <p>{{ message }}</p>
+        {% endif %}
+
+        <form action="{{ url_for('tags') }}" method="POST">
+
+            <label>Tag Name:</label><br>
+            <input type="text" name="tag_name"
+                   placeholder="Enter tag name" required>
+
+            <br><br>
+
+            <button type="submit">Create Tag</button>
+
+        </form>
+
+        <hr>
+
+        <h2>Tag List</h2>
+
+        <hr>
+
+        <h2>Assign Tag to Contact</h2>
+
+        <form action="{{ url_for('assign_tag_route') }}" method="POST">
+
+            <label>Select Contact:</label><br>
+
+            <select name="contact_id" required>
+                <option value="">Select Contact</option>
+
+                {% for contact in contacts %}
+                <option value="{{ contact.contact_id }}">
+                    {{ contact.first_name }} {{ contact.last_name }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <br><br>
+
+            <label>Select Tag:</label><br>
+
+            <select name="tag_name" required>
+                <option value="">Select Tag</option>
+
+                {% for tag in tags %}
+                <option value="{{ tag.tag_name }}">
+                    {{ tag.tag_name }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <br><br>
+
+            <button type="submit">Assign Tag</button>
+
+        </form>
+
+        <table border="1" cellpadding="10">
+
+            <tr>
+                <th>Tag ID</th>
+                <th>Tenant ID</th>
+                <th>Tag Name</th>
+            </tr>
+
+            {% for tag in tags %}
+
+            <tr>
+                <td>{{ tag.tag_id }}</td>
+                <td>{{ tag.tenant_id }}</td>
+                <td>{{ tag.tag_name }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+</html>
